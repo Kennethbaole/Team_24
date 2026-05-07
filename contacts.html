@@ -362,12 +362,17 @@ function confirmDelete() {
 }
 
 async function deleteContact() {
-  const user_id = getUserId();
-  if (!user_id) {
-    window.location.href = "login.html";
-    return;
-  }
 
+    if (!confirm("Are you sure you want to delete this contact?")) {
+        return;
+    }
+
+    const user_id = getUserId();
+
+    if (!user_id) {
+        window.location.href = "login.html";
+        return;
+    } 
   const c = contacts[currentEditIndex];
   if (!c || !c.id) {
     alert("Missing contact id.");
@@ -409,12 +414,12 @@ function getUserId() {
 }
 
 async function loadContacts(search = "") {
-  const user_id = getUserId();
+const user_id = getUserId();
 
-  if (!user_id) {
+if (!user_id) {
     window.location.href = "login.html";
     return;
-  }
+}
 
   const url = new URL("/api/contacts.php", window.location.origin);
   url.searchParams.set("user_id", user_id);
